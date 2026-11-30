@@ -20,7 +20,7 @@ Try it → <https://saramjh.github.io/scratchLottery/>
 - Every scratch is logged to a time-series chart; clicking a node shows that ticket's full detail. Fast-forward simulations (10x/100x/1,000x) let you watch the law of large numbers converge on the theoretical odds table in real time.
 - Experiment Lab turns a completed result into a follow-up question using the same exact-odds, simulation, budget-risk and long-run tools. My Lab can save experiment setups locally on this device for later reruns.
 - The Math of Scratch-Off Lotteries page explains expected value, variance/law of large numbers and independent trials with interactive visuals driven by the same verified Texas Game 2755 issue model as the simulator.
-- Official Prize Tracker keeps a bounded three-game Texas $5 watchlist from Texas Lottery published printed-prize/claimed-prize tables. Changed snapshots are archived automatically; the tracker does not infer unsold-ticket odds or current EV.
+- Official Prize Tracker keeps a bounded three-game Texas $5 watchlist from Texas Lottery published printed-prize/claimed-prize tables. Changed snapshots are archived automatically; the tracker does not infer unsold-ticket odds or current EV. Closed games remain in this historical watchlist with verified closing and redemption dates rather than being described as tickets still on sale.
 - Cost / winnings / profit / attempt count are saved to your device automatically, so your record picks up where you left off next time you visit.
 
 ### Screenshots
@@ -85,7 +85,7 @@ This project is licensed under the [MIT License](LICENSE).
 - 스크래치할 때마다 결과가 로터리 로그(시계열 차트)에 쌓이고, 노드를 클릭하면 그 티켓의 상세 정보를 볼 수 있습니다. 빠른 시뮬레이션(10x/100x/1,000x)으로 대수의 법칙이 실제로 확률표에 수렴하는 과정도 확인할 수 있습니다.
 - Experiment Lab은 한 결과에서 다음 질문으로 이어지도록 기존 정확 확률·시뮬레이션·예산 위험·장기 예측 도구를 연결합니다. My Lab에는 실험 조건을 현재 기기에만 저장해 나중에 다시 실행할 수 있습니다.
 - The Math of Scratch-Off Lotteries 페이지는 기대값, 분산/큰수의 법칙, 독립시행을 인터랙티브 시각 자료로 설명하며 시뮬레이터와 동일한 검증된 Texas Game 2755 발행 분포를 사용합니다.
-- Official Prize Tracker는 Texas Lottery가 공개한 발행 당첨권 수와 청구 당첨권 수를 바탕으로 텍사스 $5 게임 3개만 제한적으로 추적합니다. 실제 수치가 바뀐 스냅샷만 누적하며, 미판매 티켓 수·현재 당첨확률·EV를 추정하지 않습니다.
+- Official Prize Tracker는 Texas Lottery가 공개한 발행 당첨권 수와 청구 당첨권 수를 바탕으로 텍사스 $5 게임 3개만 제한적으로 추적합니다. 실제 수치가 바뀐 스냅샷만 누적하며, 미판매 티켓 수·현재 당첨확률·EV를 추정하지 않습니다. 판매가 종료된 게임도 공식 종료일과 상금 청구 마감일을 표시하고 기존 기록을 보존합니다.
 - 비용/당첨금/손익/횟수는 기기에 자동 저장되어 다시 방문해도 이어집니다.
 
 ### 스크린샷
