@@ -23,6 +23,7 @@ END_MARKER = "        <!-- TEXAS_PRIZE_TRACKER_DATA_END -->"
 USER_AGENT = "ScratchLotteryDataBot/1.0 (+https://saramjh.github.io/scratchLottery/)"
 TIMEOUT = 25
 ALL_GAMES_URL = "https://www.texaslottery.com/export/sites/lottery/Games/Scratch_Offs/all.html"
+CLOSED_GAMES_URL = "https://www.texaslottery.com/export/sites/lottery/Games/Scratch_Offs/expired.html"
 
 @dataclass(frozen=True)
 class Source:
@@ -72,6 +73,42 @@ def validate_registry_entry(source: Source, raw: str) -> None:
             f"Game {source.game_number}: registry mismatch, expected ${source.price} {source.name!r}, "
             f"got {cells[2]!r} {cells[4]!r}"
         )
+
+
+def validate_closed_registry_entry(source: Source, raw: str) -> dict:
+    # A closed game disappears from the current-games table; it can still
+    # have redeemable prizes and official claimed-prize updates.
+    matches = []
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", raw, re.I | re.S):
+        cells = [text_only(cell) for cell in re.findall(r"<td[^>]*>(.*?)</td>", row, re.I | re.S)]
+        if len(cells) >= 4 and cells[1] == source.game_number:
+            matches.append(cells)
+    if len(matches) != 1:
+        raise RuntimeError(
+            f"Game {source.game_number}: not found exactly once in current or closed official registry"
+        )
+    name, _, closed_text, redeem_text = matches[0][:4]
+    if name.casefold() != source.name.casefold():
+        raise RuntimeError(
+            f"Game {source.game_number}: closed-registry name mismatch, "
+            f"expected {source.name!r}, got {name!r}"
+        )
+    try:
+        closed_on = datetime.strptime(closed_text, "%m/%d/%Y").date()
+        redeem_by = datetime.strptime(redeem_text, "%m/%d/%Y").date()
+    except ValueError as exc:
+        raise RuntimeError(f"Game {source.game_number}: invalid official closure dates") from exc
+    if closed_on > redeem_by:
+        raise RuntimeError(f"Game {source.game_number}: redeem deadline precedes closure")
+    return {"status": "closed", "closedOn": closed_on.isoformat(),
+            "redeemBy": redeem_by.isoformat(), "statusSourceUrl": CLOSED_GAMES_URL}
+
+
+def resolve_registry_state(source: Source, all_games_raw: str, closed_games_raw: str) -> dict:
+    if f">{source.game_number}</a>" in all_games_raw:
+        validate_registry_entry(source, all_games_raw)
+        return {"status": "current"}
+    return validate_closed_registry_entry(source, closed_games_raw)
 
 
 def parse_source(source: Source, raw: str) -> dict:
@@ -145,12 +182,15 @@ def update_data() -> tuple[dict, bool]:
     games = data.setdefault("games", {})
     changed = False
     all_games_raw = fetch(ALL_GAMES_URL)
+    closed_games_raw = fetch(CLOSED_GAMES_URL)
     for source in SOURCES:
-        validate_registry_entry(source, all_games_raw)
+        state = resolve_registry_state(source, all_games_raw, closed_games_raw)
         parsed = parse_source(source, fetch(source.url))
         game = games.get(source.game_number, {})
         history = list(game.get("history", []))
         previous = history[-1] if history else None
+        if previous is not None and parsed["sourceDate"] < previous["sourceDate"]:
+            raise RuntimeError(f"Game {source.game_number}: official source date regressed")
         if previous is None or snapshot_signature(previous) != snapshot_signature(parsed):
             history.append(parsed)
             changed = True
@@ -164,6 +204,7 @@ def update_data() -> tuple[dict, bool]:
             "name": source.name,
             "price": source.price,
             "sourceUrl": source.url,
+            **state,
             "current": current,
             "history": history,
         }
@@ -186,10 +227,19 @@ def render_game(game: dict) -> str:
     total = current["totalPrizes"]
     source_url = html.escape(game["sourceUrl"], quote=True)
     name = html.escape(game["name"])
+    if game["status"] == "closed":
+        closing_url = html.escape(game["statusSourceUrl"], quote=True)
+        status_line = (f'<span>Sales closed {game["closedOn"]} · '
+                       f'last day to redeem {game["redeemBy"]} · '
+                       f'<a href="{closing_url}" target="_blank" rel="noopener">'
+                       f'official closed-games list</a></span>')
+    else:
+        status_line = "<span>Listed as a current game by Texas Lottery</span>"
     return f'''          <article class="tracker-row">
             <div class="tracker-game">
               <strong>{name} · Game {game["gameNumber"]}</strong>
               <span>${game["price"]} ticket · published overall odds 1 in {current["overallOdds"]:g}</span>
+              {status_line}
             </div>
             <div class="tracker-measures">
               <span><strong>{top["unclaimed"]} of {top["printed"]}</strong> {money(top["amount"])} top prizes unclaimed</span>

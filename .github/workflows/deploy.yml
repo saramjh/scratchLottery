@@ -27,6 +27,7 @@ jobs:
           node scripts/verify_math_page.js
           node scripts/verify_architecture.js
           node scripts/verify_shell.js
+          python3 -m unittest discover -s tests -p 'test_*.py' -q
 
   deploy:
     needs: verify

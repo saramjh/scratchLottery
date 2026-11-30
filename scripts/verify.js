@@ -619,6 +619,17 @@ const trackerSnapshotsValid =
 		})
 	})
 
+const trackerStatusValid =
+    trackerData?.games?.["2755"]?.status === "current" &&
+    ["2712", "2751"].every((gameId) => {
+        const game = trackerData?.games?.[gameId]
+        return game?.status === "closed" &&
+            game?.closedOn === "2026-11-18" &&
+            game?.redeemBy === "2027-05-17" &&
+            game?.statusSourceUrl ===
+                "https://www.texaslottery.com/export/sites/lottery/Games/Scratch_Offs/expired.html"
+    })
+
 const houstonTracker = trackerData?.games?.["2755"]?.current
 const houstonPrintedDistribution = [
 	[100000, 4],
@@ -643,6 +654,9 @@ const trackerMarkupValid =
 	html.includes("Houston Texans · Game 2755") &&
 	html.includes("Azulejos · Game 2751") &&
 	html.includes("50X The Cash · Game 2712") &&
+html.includes("Sales closed 2026-11-18") &&
+    html.includes("last day to redeem 2027-05-17") &&
+    html.includes("Listed as a current game by Texas Lottery") &&
 	html.includes("<strong>Not current ticket odds.</strong>") &&
 	html.includes("not live odds among unsold physical tickets.") &&
 	!html.includes("best scratch ticket") &&
@@ -653,6 +667,8 @@ const trackerWorkflow = fs.readFileSync(trackerWorkflowPath, "utf8")
 const trackerAutomationValid =
 	trackerUpdater.includes('ALL_GAMES_URL = "https://www.texaslottery.com/') &&
 	trackerUpdater.includes("validate_registry_entry") &&
+	trackerUpdater.includes("CLOSED_GAMES_URL") &&
+	trackerUpdater.includes("validate_closed_registry_entry") &&
 	trackerUpdater.includes("claimed > printed") &&
 	trackerUpdater.includes("snapshot_signature") &&
 	trackerUpdater.includes('SITEMAP_PATH = ROOT / "sitemap.xml"') &&
@@ -664,7 +680,7 @@ const trackerAutomationValid =
 	trackerWorkflow.includes("actions/deploy-pages@v4") &&
 	/\.tracker-row > a\s*\{[\s\S]*?min-height:\s*44px;/.test(css)
 
-if (trackerSnapshotsValid && trackerHoustonAligned && trackerMarkupValid && trackerAutomationValid) {
+if (trackerSnapshotsValid && trackerStatusValid && trackerHoustonAligned && trackerMarkupValid && trackerAutomationValid) {
 	ok("official Texas prize tracker is source-bounded, internally consistent, archived and safely automated")
 } else {
 	fail("official Texas prize tracker regression contract failed")
