@@ -19,9 +19,9 @@
           },
           {
             "amount": 500,
-            "claimed": 544,
+            "claimed": 545,
             "printed": 871,
-            "unclaimed": 327
+            "unclaimed": 326
           },
           {
             "amount": 100,
@@ -31,36 +31,36 @@
           },
           {
             "amount": 50,
-            "claimed": 122167,
+            "claimed": 122170,
             "printed": 197534,
-            "unclaimed": 75367
+            "unclaimed": 75364
           },
           {
             "amount": 25,
-            "claimed": 304094,
+            "claimed": 304099,
             "printed": 494485,
-            "unclaimed": 190391
+            "unclaimed": 190386
           },
           {
             "amount": 15,
-            "claimed": 182856,
+            "claimed": 182858,
             "printed": 296645,
-            "unclaimed": 113789
+            "unclaimed": 113787
           },
           {
             "amount": 10,
-            "claimed": 603588,
+            "claimed": 603600,
             "printed": 988715,
-            "unclaimed": 385127
+            "unclaimed": 385115
           },
           {
             "amount": 5,
-            "claimed": 945700,
+            "claimed": 945726,
             "printed": 1581468,
-            "unclaimed": 635768
+            "unclaimed": 635742
           }
         ],
-        "sourceDate": "2026-12-09",
+        "sourceDate": "2026-12-10",
         "ticketCount": 14827950,
         "topPrize": {
           "amount": 200000,
@@ -69,9 +69,9 @@
           "unclaimed": 2
         },
         "totalPrizes": {
-          "claimed": 2178485,
+          "claimed": 2178534,
           "printed": 3591364,
-          "unclaimed": 1412879
+          "unclaimed": 1412830
         }
       },
       "gameNumber": "2712",
@@ -4107,6 +4107,78 @@
             "printed": 3591364,
             "unclaimed": 1412879
           }
+        },
+        {
+          "overallOdds": 4.13,
+          "prizes": [
+            {
+              "amount": 200000,
+              "claimed": 2,
+              "printed": 4,
+              "unclaimed": 2
+            },
+            {
+              "amount": 5000,
+              "claimed": 5,
+              "printed": 8,
+              "unclaimed": 3
+            },
+            {
+              "amount": 500,
+              "claimed": 545,
+              "printed": 871,
+              "unclaimed": 326
+            },
+            {
+              "amount": 100,
+              "claimed": 19529,
+              "printed": 31634,
+              "unclaimed": 12105
+            },
+            {
+              "amount": 50,
+              "claimed": 122170,
+              "printed": 197534,
+              "unclaimed": 75364
+            },
+            {
+              "amount": 25,
+              "claimed": 304099,
+              "printed": 494485,
+              "unclaimed": 190386
+            },
+            {
+              "amount": 15,
+              "claimed": 182858,
+              "printed": 296645,
+              "unclaimed": 113787
+            },
+            {
+              "amount": 10,
+              "claimed": 603600,
+              "printed": 988715,
+              "unclaimed": 385115
+            },
+            {
+              "amount": 5,
+              "claimed": 945726,
+              "printed": 1581468,
+              "unclaimed": 635742
+            }
+          ],
+          "sourceDate": "2026-12-10",
+          "ticketCount": 14827950,
+          "topPrize": {
+            "amount": 200000,
+            "claimed": 2,
+            "printed": 4,
+            "unclaimed": 2
+          },
+          "totalPrizes": {
+            "claimed": 2178534,
+            "printed": 3591364,
+            "unclaimed": 1412830
+          }
         }
       ],
       "name": "50X The Cash",
@@ -4171,21 +4243,21 @@
           },
           {
             "amount": 50,
-            "claimed": 87464,
+            "claimed": 87466,
             "printed": 97590,
-            "unclaimed": 10126
+            "unclaimed": 10124
           },
           {
             "amount": 25,
-            "claimed": 87951,
+            "claimed": 87954,
             "printed": 97606,
-            "unclaimed": 9655
+            "unclaimed": 9652
           },
           {
             "amount": 20,
-            "claimed": 110097,
+            "claimed": 110099,
             "printed": 122214,
-            "unclaimed": 12117
+            "unclaimed": 12115
           },
           {
             "amount": 15,
@@ -4195,18 +4267,18 @@
           },
           {
             "amount": 10,
-            "claimed": 392195,
+            "claimed": 392207,
             "printed": 439176,
-            "unclaimed": 46981
+            "unclaimed": 46969
           },
           {
             "amount": 5,
-            "claimed": 746644,
+            "claimed": 746671,
             "printed": 853679,
-            "unclaimed": 107035
+            "unclaimed": 107008
           }
         ],
-        "sourceDate": "2026-12-09",
+        "sourceDate": "2026-12-10",
         "ticketCount": 7319250,
         "topPrize": {
           "amount": 100000,
@@ -4215,9 +4287,9 @@
           "unclaimed": 1
         },
         "totalPrizes": {
-          "claimed": 1562099,
+          "claimed": 1562145,
           "printed": 1763295,
-          "unclaimed": 201196
+          "unclaimed": 201150
         }
       },
       "gameNumber": "2751",
@@ -9933,6 +10005,108 @@
             "printed": 1763295,
             "unclaimed": 201196
           }
+        },
+        {
+          "overallOdds": 4.15,
+          "prizes": [
+            {
+              "amount": 100000,
+              "claimed": 3,
+              "printed": 4,
+              "unclaimed": 1
+            },
+            {
+              "amount": 10000,
+              "claimed": 18,
+              "printed": 20,
+              "unclaimed": 2
+            },
+            {
+              "amount": 1000,
+              "claimed": 198,
+              "printed": 242,
+              "unclaimed": 44
+            },
+            {
+              "amount": 500,
+              "claimed": 705,
+              "printed": 782,
+              "unclaimed": 77
+            },
+            {
+              "amount": 300,
+              "claimed": 1473,
+              "printed": 1620,
+              "unclaimed": 147
+            },
+            {
+              "amount": 200,
+              "claimed": 2279,
+              "printed": 2549,
+              "unclaimed": 270
+            },
+            {
+              "amount": 100,
+              "claimed": 16243,
+              "printed": 18386,
+              "unclaimed": 2143
+            },
+            {
+              "amount": 75,
+              "claimed": 6944,
+              "printed": 7620,
+              "unclaimed": 676
+            },
+            {
+              "amount": 50,
+              "claimed": 87466,
+              "printed": 97590,
+              "unclaimed": 10124
+            },
+            {
+              "amount": 25,
+              "claimed": 87954,
+              "printed": 97606,
+              "unclaimed": 9652
+            },
+            {
+              "amount": 20,
+              "claimed": 110099,
+              "printed": 122214,
+              "unclaimed": 12115
+            },
+            {
+              "amount": 15,
+              "claimed": 109885,
+              "printed": 121807,
+              "unclaimed": 11922
+            },
+            {
+              "amount": 10,
+              "claimed": 392207,
+              "printed": 439176,
+              "unclaimed": 46969
+            },
+            {
+              "amount": 5,
+              "claimed": 746671,
+              "printed": 853679,
+              "unclaimed": 107008
+            }
+          ],
+          "sourceDate": "2026-12-10",
+          "ticketCount": 7319250,
+          "topPrize": {
+            "amount": 100000,
+            "claimed": 3,
+            "printed": 4,
+            "unclaimed": 1
+          },
+          "totalPrizes": {
+            "claimed": 1562145,
+            "printed": 1763295,
+            "unclaimed": 201150
+          }
         }
       ],
       "name": "Azulejos",
@@ -9960,42 +10134,42 @@
           },
           {
             "amount": 500,
-            "claimed": 550,
+            "claimed": 552,
             "printed": 1159,
-            "unclaimed": 609
+            "unclaimed": 607
           },
           {
             "amount": 100,
-            "claimed": 9877,
+            "claimed": 9918,
             "printed": 20954,
-            "unclaimed": 11077
+            "unclaimed": 11036
           },
           {
             "amount": 50,
-            "claimed": 20042,
+            "claimed": 20112,
             "printed": 42891,
-            "unclaimed": 22849
+            "unclaimed": 22779
           },
           {
             "amount": 20,
-            "claimed": 67838,
+            "claimed": 68086,
             "printed": 145940,
-            "unclaimed": 78102
+            "unclaimed": 77854
           },
           {
             "amount": 10,
-            "claimed": 300348,
+            "claimed": 301521,
             "printed": 656742,
-            "unclaimed": 356394
+            "unclaimed": 355221
           },
           {
             "amount": 5,
-            "claimed": 261023,
+            "claimed": 261993,
             "printed": 583736,
-            "unclaimed": 322713
+            "unclaimed": 321743
           }
         ],
-        "sourceDate": "2026-12-09",
+        "sourceDate": "2026-12-10",
         "ticketCount": 5472750,
         "topPrize": {
           "amount": 100000,
@@ -10004,9 +10178,9 @@
           "unclaimed": 2
         },
         "totalPrizes": {
-          "claimed": 659686,
+          "claimed": 662190,
           "printed": 1451436,
-          "unclaimed": 791750
+          "unclaimed": 789246
         }
       },
       "gameNumber": "2755",
@@ -13706,6 +13880,72 @@
             "printed": 1451436,
             "unclaimed": 791750
           }
+        },
+        {
+          "overallOdds": 3.77,
+          "prizes": [
+            {
+              "amount": 100000,
+              "claimed": 2,
+              "printed": 4,
+              "unclaimed": 2
+            },
+            {
+              "amount": 5000,
+              "claimed": 6,
+              "printed": 10,
+              "unclaimed": 4
+            },
+            {
+              "amount": 500,
+              "claimed": 552,
+              "printed": 1159,
+              "unclaimed": 607
+            },
+            {
+              "amount": 100,
+              "claimed": 9918,
+              "printed": 20954,
+              "unclaimed": 11036
+            },
+            {
+              "amount": 50,
+              "claimed": 20112,
+              "printed": 42891,
+              "unclaimed": 22779
+            },
+            {
+              "amount": 20,
+              "claimed": 68086,
+              "printed": 145940,
+              "unclaimed": 77854
+            },
+            {
+              "amount": 10,
+              "claimed": 301521,
+              "printed": 656742,
+              "unclaimed": 355221
+            },
+            {
+              "amount": 5,
+              "claimed": 261993,
+              "printed": 583736,
+              "unclaimed": 321743
+            }
+          ],
+          "sourceDate": "2026-12-10",
+          "ticketCount": 5472750,
+          "topPrize": {
+            "amount": 100000,
+            "claimed": 2,
+            "printed": 4,
+            "unclaimed": 2
+          },
+          "totalPrizes": {
+            "claimed": 662190,
+            "printed": 1451436,
+            "unclaimed": 789246
+          }
         }
       ],
       "name": "Houston Texans",
@@ -13716,5 +13956,5 @@
   },
   "provider": "Texas Lottery",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T14:27:20+00:00"
+  "updatedAt": "2026-12-11T14:27:33+00:00"
 }
